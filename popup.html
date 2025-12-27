@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proxy Switch</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Proxy Settings</h1>
+
+    <div class="status-bar">
+      <span class="status-label">Status:</span>
+      <span id="status" class="status-value disabled">Disabled</span>
+    </div>
+
+    <div class="form-group">
+      <label for="server">Server</label>
+      <input type="text" id="server" placeholder="e.g., 192.168.1.1 or proxy.example.com">
+    </div>
+
+    <div class="form-group">
+      <label for="port">Port</label>
+      <input type="number" id="port" placeholder="e.g., 8080" min="1" max="65535">
+    </div>
+
+    <div class="form-group">
+      <label for="username">Username <span class="optional">(optional)</span></label>
+      <input type="text" id="username" placeholder="Proxy username">
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password <span class="optional">(optional)</span></label>
+      <input type="password" id="password" placeholder="Proxy password">
+    </div>
+
+    <div class="form-group">
+      <label for="includeDomains">Include Domains <span class="optional">(optional, comma-separated)</span></label>
+      <input type="text" id="includeDomains" placeholder="e.g., example.com, *.google.com">
+      <span class="field-hint">Only these domains will use the proxy</span>
+    </div>
+
+    <div class="form-group">
+      <label for="bypassDomains">Bypass Domains <span class="optional">(optional, comma-separated)</span></label>
+      <input type="text" id="bypassDomains" placeholder="e.g., *.local, internal.company.com">
+      <span class="field-hint">These domains will bypass the proxy</span>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label class="checkbox-label">
+        <input type="checkbox" id="enabled">
+        <span>Enable Proxy</span>
+      </label>
+    </div>
+
+    <button id="save" class="btn-save">Save Settings</button>
+
+    <div id="message" class="message"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
